@@ -5,8 +5,10 @@ import type { RpcResult } from "./handle-contribution";
 
 // Server-only credentials. Never prefix these with NEXT_PUBLIC_.
 function client() {
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SECRET_KEY;
+  // Accepts the names set manually (SUPABASE_SECRET_KEY) and the ones the
+  // Vercel ↔ Supabase integration creates (SUPABASE_SERVICE_ROLE_KEY, NEXT_PUBLIC_SUPABASE_URL).
+  const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) throw new Error("MissingSupabaseConfig");
   return createClient(url, key, {
     auth: { persistSession: false, autoRefreshToken: false },

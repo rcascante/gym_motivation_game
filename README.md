@@ -61,7 +61,7 @@ What the migration sets up:
 | `NEXT_PUBLIC_OWNER_NAME` | no | The name shown in the privacy notice and footer |
 | `NEXT_PUBLIC_PRIVACY_CONTACT` | no | Where people can ask for deletion, e.g. an email address |
 | `SUPABASE_URL` | yes | From step 2 |
-| `SUPABASE_SECRET_KEY` | yes | From step 2 |
+| `SUPABASE_SECRET_KEY` | yes | From step 2. If you connected Supabase through Vercel's integration, it sets `SUPABASE_SERVICE_ROLE_KEY` and `SUPABASE_URL` for you; the app accepts those names too |
 | `SUBMISSIONS_ENABLED` | no | `true` to accept ideas; anything else keeps the form closed |
 
 ## 4. GitHub
