@@ -1,3 +1,8 @@
+// HISTORICAL MATERIAL — not part of the active public deck.
+// These are the 30 original Brainstorm & Chill workshop cards, kept for the record.
+// The public version of Good Intentions uses lib/good-intentions-deck.ts instead.
+// Do not delete; do not use for new features.
+
 // The 30 creative prompts from the original Brainstorm & Chill prototype.
 // Spanish text is preserved verbatim from the original HTML.
 // English text is an adaptation that keeps each card's intent, category and HMW links.
