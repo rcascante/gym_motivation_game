@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+.env.*.local
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+# Private research material must never be committed
+private/
+research-private/
+*.handoff.md
+Research-to-Design-Handoff*.md
