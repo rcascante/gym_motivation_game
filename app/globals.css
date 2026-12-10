@@ -722,7 +722,7 @@ main {
   padding-top: var(--espacio-24);
   border-top: var(--grosor-borde) solid var(--color-borde-suave);
 }
-.capitulo__pie .boton--enlace {
+.capitulo__pie .boton {
   align-self: flex-start;
 }
 .capitulo__reflexion {

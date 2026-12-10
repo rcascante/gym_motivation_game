@@ -47,12 +47,9 @@ function ChapterFooter({ t, next }: { t: Copy; next: number | null }) {
     <div className="capitulo__pie">
       {next !== null && (
         <ButtonLink href={`/investigacion/${CHAPTER_SLUGS[next]}`} className="boton--ancho-movil" iconEnd={<ArrowRightIcon />}>
-          {t.research.nextChapter(t.research.chapters[next].number, t.research.chapters[next].title)}
+          {t.research.chapters[next].title}
         </ButtonLink>
       )}
-      <ButtonLink kind="enlace" href="/investigacion">
-        {t.research.backToIndex}
-      </ButtonLink>
     </div>
   );
 }

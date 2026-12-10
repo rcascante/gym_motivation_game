@@ -64,7 +64,6 @@ export type Copy = {
     intro: string;
     chapters: { number: string; title: string; description: string; slug: string }[];
     backToIndex: string;
-    nextChapter: (n: string, title: string) => string;
     origin: {
       title: string;
       paragraphs: string[];

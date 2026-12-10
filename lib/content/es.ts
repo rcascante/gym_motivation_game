@@ -63,7 +63,6 @@ export const es: Copy = {
       { number: "03", title: "De los datos al juego", description: "Lo que descubrí y lo que queda por inventar.", slug: "datos" },
     ],
     backToIndex: "Volver al índice",
-    nextChapter: (n, title) => `${n}. ${title}`,
     origin: {
       title: "25 años de deporte y todavía negociando con el sofá.",
       paragraphs: [

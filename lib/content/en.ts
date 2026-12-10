@@ -65,7 +65,6 @@ export const en: Copy = {
       { number: "03", title: "From data to game", description: "What I found and what’s left to invent.", slug: "datos" },
     ],
     backToIndex: "Back to the index",
-    nextChapter: (n, title) => `${n}. ${title}`,
     origin: {
       title: "25 years of exercise and still negotiating with the sofa.",
       paragraphs: [
