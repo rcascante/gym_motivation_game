@@ -10,7 +10,6 @@ export type Discovery = {
 
 export type MethodCard = {
   tab: string;
-  label: string;
   figure: string;
   title: string;
   body: string;

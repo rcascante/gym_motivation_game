@@ -94,7 +94,6 @@ export const en: Copy = {
       cards: [
         {
           tab: "Casting",
-          label: "Card 01.",
           figure: "21",
           title: "Responses",
           body: "to a survey on exercise habits and difficulties, which helped me select profiles for the interviews.",
@@ -105,7 +104,6 @@ export const en: Copy = {
         },
         {
           tab: "Interviews",
-          label: "Card 02.",
           figure: "12",
           title: "Interviews",
           body: "to understand what drives us, what holds us back and what brings us back to training.",
@@ -116,7 +114,6 @@ export const en: Copy = {
         },
         {
           tab: "Chaos",
-          label: "Card 03.",
           figure: "5",
           title: "Matrices",
           body: "to group patterns, contradictions and needs.",

@@ -92,7 +92,6 @@ export const es: Copy = {
       cards: [
         {
           tab: "Casting",
-          label: "Carta 01.",
           figure: "21",
           title: "Respuestas",
           body: "a una encuesta sobre hábitos deportivos y dificultades, que me permitió seleccionar perfiles para las entrevistas.",
@@ -103,7 +102,6 @@ export const es: Copy = {
         },
         {
           tab: "Entrevistas",
-          label: "Carta 02.",
           figure: "12",
           title: "Entrevistas",
           body: "para entender qué nos mueve, qué nos frena y qué nos hace volver a entrenar.",
@@ -114,7 +112,6 @@ export const es: Copy = {
         },
         {
           tab: "Caos",
-          label: "Carta 03.",
           figure: "5",
           title: "Matrices",
           body: "para agrupar patrones, contradicciones y necesidades.",

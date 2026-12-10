@@ -127,14 +127,13 @@ function Viewer({ t, card, onClose }: { t: Copy; card: MethodCard | null; onClos
       {card && (
         <>
           <div className="visor__cabecera">
-            <p className="t-mano-m texto-acento">{card.label}</p>
+            <h2 id="visor-titulo" className="t-titular-m">
+              {card.artefact}
+            </h2>
             <button type="button" className="boton-atras visor__cerrar" onClick={onClose} aria-label={t.research.viewer.close} autoFocus>
               <CloseIcon />
             </button>
           </div>
-          <h2 id="visor-titulo" className="t-titular-m">
-            {card.artefact}
-          </h2>
           <div className="visor__area" style={{ backgroundImage: `url(/investigacion/${card.artefactKey}.jpg)` }}>
             <p className="t-texto-m">{t.research.viewer.message}</p>
             {href ? (

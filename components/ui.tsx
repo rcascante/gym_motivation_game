@@ -4,6 +4,7 @@
 // Global / Cabecera, Detrás del juego / Cabecera de capítulo, Pestaña, and a dialog shell.
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { IDEAS_PER_ROUND } from "@/lib/round";
 import { ArrowLeftIcon } from "./Illustrations";
@@ -71,14 +72,28 @@ export function Progress({ ideas, label, srLabel }: { ideas: number; label: stri
   );
 }
 
+/** Whole row goes back to the previous page (browser history), or to the index when there is none. */
 export function ChapterHeader({ label, backLabel }: { label: string; backLabel: string }) {
+  const router = useRouter();
   return (
-    <div className="cabecera-capitulo">
-      <Link href="/investigacion" className="boton-atras" aria-label={backLabel}>
+    <a
+      href="/investigacion"
+      className="cabecera-capitulo"
+      onClick={(e) => {
+        if (window.history.length > 1) {
+          e.preventDefault();
+          router.back();
+        }
+      }}
+    >
+      <span className="boton-atras" aria-hidden="true">
         <ArrowLeftIcon />
-      </Link>
-      <p className="t-mano-l cabecera-capitulo__nombre">{label}</p>
-    </div>
+      </span>
+      <span className="t-mano-l cabecera-capitulo__nombre">
+        <span className="sr-only">{backLabel}: </span>
+        {label}
+      </span>
+    </a>
   );
 }
 
