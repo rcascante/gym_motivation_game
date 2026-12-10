@@ -1,11 +1,14 @@
 // Shared validation used by both the browser form and the server endpoint.
 // The server never trusts the client: it re-runs everything here.
 
-import { isHmwId, type HmwId } from "./challenges";
-import { getCard, isCardId } from "./deck";
+import type { HmwId } from "./challenges";
+import { getGoodIntentionsCard, isGoodIntentionsCardId, type CardHmw, type CardId } from "./good-intentions-deck";
 
 export const MAX_IDEA_LENGTH = 2000;
 export const MAX_VIEWED_PROMPTS = 30;
+
+/** Maps the deck's internal HMW to the stored hmw_id. The HMW is never sent by, or shown to, players. */
+export const HMW_ID_BY_CARD_HMW: Record<CardHmw, HmwId> = { consistency: 1, knowledge: 2, autonomy: 3 };
 
 export type Locale = "en" | "es";
 
@@ -26,8 +29,8 @@ export function validateIdeaText(raw: string): IdeaError | null {
 export type ContributionInput = {
   hmwId: HmwId;
   ideaText: string;
-  viewedPromptIds: string[];
-  activePromptId: string | null;
+  viewedPromptIds: CardId[];
+  activePromptId: CardId;
   language: Locale;
   submissionToken: string;
 };
@@ -38,15 +41,19 @@ export type ParseResult =
   | { ok: true; value: ContributionInput; honeypot: boolean }
   | { ok: false; error: "invalid_request" | IdeaError };
 
-/** Validates an untrusted request body against the app's known content. */
+/**
+ * Validates an untrusted request body against the active deck.
+ * The client sends the card it answered (cardId) and the cards it saw in the round;
+ * the server derives the HMW from the card.
+ */
 export function parseContribution(body: unknown): ParseResult {
   if (!body || typeof body !== "object" || Array.isArray(body)) return { ok: false, error: "invalid_request" };
   const b = body as Record<string, unknown>;
 
   const honeypot = typeof b.website === "string" && b.website.trim().length > 0;
 
-  if (!isHmwId(b.hmwId)) return { ok: false, error: "invalid_request" };
-  const hmwId = b.hmwId;
+  if (!isGoodIntentionsCardId(b.cardId)) return { ok: false, error: "invalid_request" };
+  const card = getGoodIntentionsCard(b.cardId)!;
 
   if (b.language !== "en" && b.language !== "es") return { ok: false, error: "invalid_request" };
 
@@ -54,20 +61,15 @@ export function parseContribution(body: unknown): ParseResult {
     return { ok: false, error: "invalid_request" };
   }
 
-  if (!Array.isArray(b.viewedPromptIds) || b.viewedPromptIds.length > MAX_VIEWED_PROMPTS) {
+  if (!Array.isArray(b.viewedCardIds) || b.viewedCardIds.length > MAX_VIEWED_PROMPTS) {
     return { ok: false, error: "invalid_request" };
   }
-  const viewed: string[] = [];
-  for (const id of b.viewedPromptIds) {
-    if (!isCardId(id) || !getCard(id)!.hmw.includes(hmwId)) return { ok: false, error: "invalid_request" };
+  const viewed: CardId[] = [];
+  for (const id of b.viewedCardIds) {
+    if (!isGoodIntentionsCardId(id)) return { ok: false, error: "invalid_request" };
     if (!viewed.includes(id)) viewed.push(id);
   }
-
-  let active: string | null = null;
-  if (b.activePromptId !== null && b.activePromptId !== undefined) {
-    if (!isCardId(b.activePromptId) || !viewed.includes(b.activePromptId)) return { ok: false, error: "invalid_request" };
-    active = b.activePromptId;
-  }
+  if (!viewed.includes(card.id)) viewed.push(card.id);
 
   if (typeof b.ideaText !== "string") return { ok: false, error: "invalid_request" };
   const textError = validateIdeaText(b.ideaText);
@@ -77,10 +79,10 @@ export function parseContribution(body: unknown): ParseResult {
     ok: true,
     honeypot,
     value: {
-      hmwId,
+      hmwId: HMW_ID_BY_CARD_HMW[card.hmw],
       ideaText: b.ideaText.trim(),
       viewedPromptIds: viewed,
-      activePromptId: active,
+      activePromptId: card.id,
       language: b.language,
       submissionToken: b.submissionToken,
     },

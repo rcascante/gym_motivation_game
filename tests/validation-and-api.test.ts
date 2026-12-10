@@ -4,10 +4,9 @@ import { handleContribution, type SubmitFn } from "@/lib/server/handle-contribut
 
 const TOKEN = "3f2b8c1e-6a4d-4f7e-9b1a-2c3d4e5f6a7b";
 const valid = {
-  hmwId: 2,
+  cardId: "gi-02",
   ideaText: "  A spotter who only appears when you ask for one.  ",
-  viewedPromptIds: ["card-05", "card-12"],
-  activePromptId: "card-12",
+  viewedCardIds: ["gi-05", "gi-02"],
   language: "en",
   submissionToken: TOKEN,
   website: "",
@@ -27,15 +26,23 @@ describe("parseContribution", () => {
     const r = parseContribution(valid);
     expect(r.ok && r.value.ideaText).toBe("A spotter who only appears when you ask for one.");
   });
-  it("accepts a direct contribution with no prompts", () => {
-    expect(parseContribution({ ...valid, viewedPromptIds: [], activePromptId: null }).ok).toBe(true);
+  it("derives the HMW from the card and always records the answered card", () => {
+    const r = parseContribution({ ...valid, cardId: "gi-03", viewedCardIds: [] });
+    expect(r.ok && r.value.hmwId).toBe(3); // gi-03 is autonomy
+    expect(r.ok && r.value.activePromptId).toBe("gi-03");
+    expect(r.ok && r.value.viewedPromptIds).toEqual(["gi-03"]);
+  });
+  it("ignores any HMW the client tries to send", () => {
+    const r = parseContribution({ ...valid, hmwId: 3 });
+    expect(r.ok && r.value.hmwId).toBe(2); // gi-02 is knowledge
   });
   it.each([
-    ["unknown challenge", { hmwId: 4 }],
-    ["challenge as string", { hmwId: "2" }],
-    ["unknown card", { viewedPromptIds: ["card-31"], activePromptId: null }],
-    ["card not relevant to challenge", { viewedPromptIds: ["card-02"], activePromptId: null }], // card-02 is HMW 3 only
-    ["active prompt not viewed", { viewedPromptIds: ["card-05"], activePromptId: "card-12" }],
+    ["unknown card", { cardId: "gi-11" }],
+    ["a historical workshop card", { cardId: "card-05" }],
+    ["missing card", { cardId: undefined }],
+    ["unknown viewed card", { viewedCardIds: ["gi-02", "card-31"] }],
+    ["viewed list not an array", { viewedCardIds: "gi-02" }],
+    ["too many viewed cards", { viewedCardIds: Array(31).fill("gi-01") }],
     ["bad language", { language: "fr" }],
     ["bad token", { submissionToken: "not-a-uuid" }],
     ["text not a string", { ideaText: 42 }],

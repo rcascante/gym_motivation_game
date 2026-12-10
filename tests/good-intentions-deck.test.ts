@@ -19,7 +19,7 @@ describe("Good Intentions deck (content only)", () => {
     for (const card of GOOD_INTENTIONS_DECK) {
       for (const locale of ["es", "en"] as const) {
         const c = card.content[locale];
-        for (const field of [c.title, c.situation, c.challenge, c.freedom]) {
+        for (const field of [c.title, c.prompt, c.freedom, c.acceptHeading, c.acceptMessage, c.counterLabel]) {
           expect(field.trim().length).toBeGreaterThan(0);
         }
       }
@@ -29,6 +29,15 @@ describe("Good Intentions deck (content only)", () => {
   it("never exposes the internal HMW to the interface", () => {
     const player = toPlayerCard(GOOD_INTENTIONS_DECK[0], "es");
     expect(player).not.toHaveProperty("hmw");
-    expect(player.title).toBe("El día de mierda");
+    expect(player.title).toBe("El sofá contraataca");
+  });
+});
+
+describe("deck v2 internal HMW mapping (approved 10 Dec 2026)", () => {
+  it("keeps the agreed challenge for each card", () => {
+    expect(GOOD_INTENTIONS_DECK.map((c) => c.hmw)).toEqual([
+      "consistency", "knowledge", "autonomy", "consistency", "knowledge",
+      "consistency", "consistency", "knowledge", "autonomy", "knowledge",
+    ]);
   });
 });

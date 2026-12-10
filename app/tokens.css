@@ -1,0 +1,113 @@
+/* Design tokens — mirror of the Figma file «Good Intentions — mobile».
+   Collections: Primitivos, Tema, Medidas; text styles Móvil/*, Escritorio/*, Mano/*.
+   Names match each variable's WEB code syntax in Figma. Change values in Figma first. */
+
+:root {
+  /* Primitivos */
+  --color-papel: #f2ece0;
+  --color-carta: #fbf8f1;
+  --color-tinta: #1a1a1a;
+  --color-lapiz: #6b655c;
+  --color-boli: #2b3fd6;
+  --color-papel-hundido: #e6e1d6;
+  --color-tinta-05: rgb(26 26 26 / 0.05);
+  --color-tinta-15: rgb(26 26 26 / 0.15);
+  --color-tinta-20: rgb(26 26 26 / 0.2);
+  --color-tinta-32: rgb(26 26 26 / 0.32);
+  --color-boli-09: rgb(43 63 214 / 0.09);
+
+  /* Tema */
+  --color-fondo-pagina: var(--color-papel);
+  --color-fondo-superficie: var(--color-carta);
+  --color-fondo-accion: var(--color-boli);
+  --color-fondo-accion-desactivada: var(--color-papel-hundido);
+  --color-fondo-interaccion: var(--color-boli-09);
+  --color-fondo-pulsado: var(--color-tinta-15);
+  --color-fondo-seleccion: var(--color-tinta-05);
+  --color-texto-principal: var(--color-tinta);
+  --color-texto-secundario: var(--color-lapiz);
+  --color-texto-acento: var(--color-boli);
+  --color-texto-sobre-accion: var(--color-carta);
+  --color-borde-fuerte: var(--color-tinta);
+  --color-borde-suave: var(--color-tinta-20);
+  --color-borde-foco: var(--color-boli);
+  --color-marca-inactiva: var(--color-tinta-15);
+  --color-marca-activa: var(--color-boli);
+  --color-marca-posicion: var(--color-tinta-32);
+  --color-icono-principal: var(--color-tinta);
+  --color-icono-acento: var(--color-boli);
+  --color-icono-sobre-accion: var(--color-carta);
+
+  /* Medidas */
+  --espacio-2: 2px;
+  --espacio-4: 4px;
+  --espacio-6: 6px;
+  --espacio-8: 8px;
+  --espacio-10: 10px;
+  --espacio-12: 12px;
+  --espacio-14: 14px;
+  --espacio-16: 16px;
+  --espacio-20: 20px;
+  --espacio-24: 24px;
+  --espacio-32: 32px;
+  --espacio-48: 48px;
+  --espacio-64: 64px;
+  --radio-xs: 2px;
+  --radio-sm: 6px;
+  --radio-md: 8px;
+  --radio-lg: 16px;
+  --radio-pill: 999px;
+  --grosor-borde: 2px;
+  --tamano-objetivo-tactil: 44px;
+  --tamano-boton: 48px;
+  --tamano-area-segura-inferior: 34px;
+  --layout-ancho-movil: 393px;
+  --layout-ancho-escritorio: 1200px;
+  --layout-margen-movil: 16px;
+
+  /* Tipografía */
+  --font-texto: "Schibsted Grotesk", system-ui, sans-serif;
+  --font-mano: "Gochi Hand", "Comic Sans MS", cursive;
+}
+
+/* Estilos de texto (Figma). Mobile first; from 900px each class switches to its
+   desktop pair, the same mapping applied in Figma (Escritorio/*). */
+.t-cifra-xl { font: 800 66px/66px var(--font-texto); letter-spacing: -0.05em; }
+.t-cifra-l { font: 800 38px/40px var(--font-texto); letter-spacing: -0.04em; }
+.t-titular-l { font: 800 40px/40px var(--font-texto); letter-spacing: -0.035em; }
+.t-titular-m { font: 800 32px/34px var(--font-texto); letter-spacing: -0.02em; }
+.t-titular-s { font: 800 24px/26px var(--font-texto); letter-spacing: -0.0125em; }
+.t-titular-xs { font: 800 18px/22px var(--font-texto); letter-spacing: -0.01em; }
+.t-carta-titulo { font: 800 30px/30px var(--font-texto); letter-spacing: -0.04em; }
+.t-carta-numero { font: 800 20px/24px var(--font-texto); }
+.t-texto-l { font: 400 18px/24px var(--font-texto); }
+.t-texto-m { font: 400 16px/22px var(--font-texto); }
+.t-texto-s { font: 400 14px/18px var(--font-texto); }
+.t-texto-xs { font: 400 12px/16px var(--font-texto); }
+.t-entradilla { font: 400 18px/24px var(--font-texto); white-space: pre-line; }
+.t-boton { font: 700 18px/24px var(--font-texto); }
+.t-etiqueta-m { font: 700 16px/20px var(--font-texto); }
+.t-etiqueta-s { font: 700 14px/18px var(--font-texto); }
+.t-enlace { font: 400 16px/22px var(--font-texto); text-decoration: underline; text-underline-offset: 3px; }
+.t-mano-marca { font: 400 16px/20px var(--font-mano); }
+.t-mano-m { font: 400 18px/22px var(--font-mano); }
+.t-mano-l { font: 400 24px/28px var(--font-mano); }
+.t-mano-firma { font: 400 34px/38px var(--font-mano); }
+.t-mano-display-s { font: 400 30px/34px var(--font-mano); }
+.t-mano-display-m { font: 400 40px/44px var(--font-mano); }
+
+@media (min-width: 900px) {
+  .t-titular-l { font: 800 62px/64px var(--font-texto); letter-spacing: -0.035em; } /* Escritorio/Titular XL */
+  .t-titular-m { font: 800 32px/36px var(--font-texto); letter-spacing: -0.02em; }  /* Escritorio/Titular M */
+  .t-titular-s,
+  .t-titular-xs { font: 800 24px/28px var(--font-texto); letter-spacing: -0.0125em; } /* Escritorio/Titular S */
+  .t-texto-l,
+  .t-texto-m { font: 400 18px/26px var(--font-texto); }  /* Escritorio/Texto M */
+  .t-texto-s { font: 400 16px/24px var(--font-texto); }  /* Escritorio/Texto S */
+  .t-texto-l.t--escritorio { font: 400 20px/30px var(--font-texto); } /* Escritorio/Texto L */
+  .t-entradilla { font: 400 24px/32px var(--font-texto); } /* Escritorio/Entradilla */
+  .t-etiqueta-m { font: 700 18px/24px var(--font-texto); } /* Escritorio/Etiqueta M */
+  .t-etiqueta-s { font: 700 16px/20px var(--font-texto); } /* Escritorio/Etiqueta S */
+  .t-mano-display-s { font: 400 44px/48px var(--font-mano); } /* Mano/Display L */
+  .t-mano-display-m { font: 400 60px/64px var(--font-mano); } /* Mano/Display XL */
+}

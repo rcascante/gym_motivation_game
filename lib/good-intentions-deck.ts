@@ -1,39 +1,38 @@
 // Good Intentions — creative card deck (content only).
 //
-// Single typed source of truth for the ACTIVE public deck. It fully replaces
-// the 30 original workshop cards in lib/deck.ts, which are kept only as
-// historical material and must not be used in the public game.
+// Single typed source of truth for the ACTIVE public deck (Figma v2, page «Textos»).
+// It replaces the 30 original workshop cards in lib/deck.ts (historical only).
 //
-// Single typed source of truth for the deck. No UI, no game mechanics:
-// components and game logic must read cards from here, never hardcode them.
-//
-// - Spanish text is the approved original. Do not edit it without approval.
-// - English is an adaptation for review: it keeps the humour and intent rather
-//   than translating word for word.
-// - Situations are fictional, inspired by the research findings. They are not
-//   participant testimonies.
+// - Spanish text is verbatim from Figma «Textos». Do not edit it without approval.
+// - English is a proposed adaptation for review (keeps humour and intent).
+// - Situations are fictional, inspired by the research findings.
 // - `hmw` is internal metadata for later analysis. It must never be shown to
 //   players: use `toPlayerCard()` when passing a card to the interface.
-// - To add a card, append an entry with a new, never-reused `id`. Nothing else
-//   needs to change.
+// - Ids are stable. Never rename or reuse an id: stored ideas reference it.
+//   v2 rewrote the content of gi-01…gi-10; stored rows keep the deck version
+//   they were answered with via the submission date (v2 from 10 Dec 2026).
 
 export type DeckLocale = "es" | "en";
 
 /** Internal link to one of the three research-driven challenges. */
 export type CardHmw = "consistency" | "knowledge" | "autonomy";
 
-/** Stable identifier. Never rename or reuse an id: stored ideas reference it. */
+/** Stable identifier. Never rename or reuse an id. */
 export type CardId = `gi-${string}`;
 
 export type CardContent = {
-  /** Short, memorable card name. */
+  /** Card name. */
   title: string;
-  /** Fictional situation that sets the scene. */
-  situation: string;
-  /** The creative challenge the player answers. */
-  challenge: string;
-  /** Line that gives permission to think freely about the form of the idea. */
+  /** Situation and question, one paragraph (Figma «Situación y pregunta»). */
+  prompt: string;
+  /** Creative subtitle: permission to think freely about the form of the idea. */
   freedom: string;
+  /** Confirmation after sending an idea: small handwritten heading. */
+  acceptHeading: string;
+  /** Confirmation after sending an idea: headline. */
+  acceptMessage: string;
+  /** Label under the round counter on the confirmation card. */
+  counterLabel: string;
 };
 
 export type GoodIntentionsCard = {
@@ -46,7 +45,7 @@ export type GoodIntentionsCard = {
 /** What the interface is allowed to see: no internal HMW. */
 export type PlayerCard = { id: CardId } & CardContent;
 
-export const GOOD_INTENTIONS_DECK_VERSION = "2026-12-09-v1";
+export const GOOD_INTENTIONS_DECK_VERSION = "2026-12-10-v2";
 
 export const GOOD_INTENTIONS_DECK: readonly GoodIntentionsCard[] = [
   {
@@ -54,18 +53,22 @@ export const GOOD_INTENTIONS_DECK: readonly GoodIntentionsCard[] = [
     hmw: "consistency",
     content: {
       es: {
-        title: "El día de mierda",
-        situation:
-          "Son las 19:00. Tu jefe ha conseguido absorber tus últimas ganas de vivir y tu sofá te espera con los brazos abiertos.",
-        challenge: "Inventa algo que, con ayuda de otros humanos, consiga que acabes entrenando.",
-        freedom: "Una app, un objeto, un servicio o un invento digno de una patente absurda.",
+        title: "El sofá contraataca",
+        prompt:
+          "Son las 19:00. Tu jefe ha agotado tus ganas de vivir y el sofá te espera con los brazos abiertos. ¿Qué se te ocurre para escapar de las garras del sofá y acabar entrenando?",
+        freedom: "Una app, un objeto, un ritual o un invento digno de una patente absurda.",
+        acceptHeading: "¡Maravilloso!",
+        acceptMessage: "¡Adiós, sofacito!",
+        counterLabel: "Grandiosas ideas para el bote de Rita",
       },
       en: {
-        title: "The day from hell",
-        situation:
-          "It’s 7 p.m. Your boss has drained the last of your will to live, and your sofa is waiting for you with open arms.",
-        challenge: "Invent something that, with a little help from other humans, gets you to actually train.",
-        freedom: "An app, an object, a service or an invention worthy of a ridiculous patent.",
+        title: "The sofa strikes back",
+        prompt:
+          "It’s 7 pm. Your boss has drained your will to live and the sofa is waiting with open arms. How could you escape the sofa’s clutches and end up working out?",
+        freedom: "An app, an object, a ritual or an invention worthy of an absurd patent.",
+        acceptHeading: "Marvellous!",
+        acceptMessage: "Bye-bye, sofa!",
+        counterLabel: "Great ideas for Rita’s jar",
       },
     },
   },
@@ -75,17 +78,21 @@ export const GOOD_INTENTIONS_DECK: readonly GoodIntentionsCard[] = [
     content: {
       es: {
         title: "La ruleta rusa lumbar",
-        situation:
-          "Estás haciendo peso muerto. Según YouTube, tu técnica es perfecta. Según tu espalda, estás cometiendo un crimen.",
-        challenge: "Inventa una forma de recibir correcciones antes de convertirte en un caso clínico.",
-        freedom: "Puede ser algo físico, digital o tecnológicamente sospechoso.",
+        prompt:
+          "Según YouTube, haces las sentadillas perfectamente. Según tu espalda, estás cometiendo un crimen. ¿Cómo podrías saber si tu técnica es correcta?",
+        freedom: "Algo físico, digital o tecnológicamente sospechoso.",
+        acceptHeading: "¡Estupendo!",
+        acceptMessage: "¡Vivan las lumbares!",
+        counterLabel: "Aportaciones para salvar nuestras espaldas",
       },
       en: {
         title: "Lower-back roulette",
-        situation:
-          "You’re deadlifting. According to YouTube, your form is perfect. According to your lower back, you’re committing a crime.",
-        challenge: "Invent a way to get corrected before you become a medical case study.",
-        freedom: "It can be physical, digital or technologically suspicious.",
+        prompt:
+          "According to YouTube, your squats are perfect. According to your back, you’re committing a crime. How could you tell whether your technique is right?",
+        freedom: "Something physical, digital or technologically suspicious.",
+        acceptHeading: "Superb!",
+        acceptMessage: "Long live lower backs!",
+        counterLabel: "Contributions to save our backs",
       },
     },
   },
@@ -94,18 +101,22 @@ export const GOOD_INTENTIONS_DECK: readonly GoodIntentionsCard[] = [
     hmw: "autonomy",
     content: {
       es: {
-        title: "El divorcio deportivo",
-        situation:
-          "Tu compañero de entrenamiento quiere ir a las seis de la mañana. A esa hora tú todavía no reconoces la existencia de Dios ni de la sociedad.",
-        challenge: "Inventa una forma de seguir apoyándoos sin tener que coincidir.",
-        freedom: "Una app, un dispositivo, un servicio… No hace falta que respetes las leyes de la física.",
+        title: "El matrimonio deportivo",
+        prompt:
+          "Te gustaría entrenar en compañía, pero comprometerte con los horarios de otra persona te da más pereza que entrenar. ¿Cómo podrías disfrutar de la compañía sin perder tu libertad?",
+        freedom: "Todo vale. Menos firmar un contrato matrimonial.",
+        acceptHeading: "¡Fantástico!",
+        acceptMessage: "¡Sin anillo ni horarios!",
+        counterLabel: "Ideas para entrenar en libertad",
       },
       en: {
-        title: "The workout divorce",
-        situation:
-          "Your training partner wants to go at six in the morning. At that hour, you don’t yet acknowledge the existence of God or society.",
-        challenge: "Invent a way to keep supporting each other without having to be there at the same time.",
-        freedom: "An app, a device, a service… The laws of physics are optional.",
+        title: "The workout marriage",
+        prompt:
+          "You’d like to train with company, but committing to someone else’s schedule feels like more effort than the workout. How could you enjoy the company without losing your freedom?",
+        freedom: "Anything goes. Except signing a marriage contract.",
+        acceptHeading: "Fantastic!",
+        acceptMessage: "No ring, no schedule!",
+        counterLabel: "Ideas for training freely",
       },
     },
   },
@@ -115,17 +126,21 @@ export const GOOD_INTENTIONS_DECK: readonly GoodIntentionsCard[] = [
     content: {
       es: {
         title: "Mecenas del gimnasio",
-        situation:
-          "Llevas seis meses pagando el gimnasio sin pisarlo. A estas alturas eres más un patrocinador que un deportista.",
-        challenge: "Inventa algo que permita a los socios fantasma ayudarse a volver al mundo de los vivos.",
-        freedom: "Desde un objeto ridículamente sencillo hasta una tecnología del año 3026.",
+        prompt:
+          "Llevas seis meses pagando el gimnasio sin pisarlo. Eres más patrocinador que deportista. ¿Qué te ayudaría a retomar el entrenamiento?",
+        freedom: "Desde algo ridículamente sencillo hasta una tecnología del año 3026.",
+        acceptHeading: "¡Magnífico!",
+        acceptMessage: "¡Se acabó el mecenazgo!",
+        counterLabel: "Propuestas para volver a la acción",
       },
       en: {
-        title: "Patron of the gym",
-        situation:
-          "You’ve been paying for the gym for six months without setting foot in it. At this point you’re less of an athlete and more of a sponsor.",
-        challenge: "Invent something that helps ghost members bring each other back to the land of the living.",
-        freedom: "Anything from a ridiculously simple object to technology from the year 3026.",
+        title: "Gym patron",
+        prompt:
+          "You’ve been paying for the gym for six months without setting foot in it. You’re more sponsor than athlete. What would help you get back to training?",
+        freedom: "From something ridiculously simple to technology from the year 3026.",
+        acceptHeading: "Magnificent!",
+        acceptMessage: "No more sponsoring!",
+        counterLabel: "Proposals for getting back in action",
       },
     },
   },
@@ -135,17 +150,21 @@ export const GOOD_INTENTIONS_DECK: readonly GoodIntentionsCard[] = [
     content: {
       es: {
         title: "El oráculo del bíceps",
-        situation:
-          "Preguntas a cinco personas cómo entrenar. Recibes siete respuestas, tres teorías conspirativas y una recomendación de comer pollo.",
-        challenge: "Inventa una forma de aprovechar la experiencia ajena sin acabar todavía más confundido.",
-        freedom: "Un producto, una app, un servicio o algo para lo que todavía no tenemos nombre.",
+        prompt:
+          "Buscas cómo empezar a entrenar y acabas con 27 pestañas abiertas y más dudas que al principio. ¿Cómo podrías descubrir qué entrenamiento necesitas realmente?",
+        freedom: "Un producto, un servicio o algo para lo que todavía no tenemos nombre.",
+        acceptHeading: "¡Brillante!",
+        acceptMessage: "¡Menos gurús, por favor!",
+        counterLabel: "Ideas para despejar el caos",
       },
       en: {
         title: "The bicep oracle",
-        situation:
-          "You ask five people how to train. You get seven answers, three conspiracy theories and a recommendation to eat chicken.",
-        challenge: "Invent a way to tap into other people’s experience without ending up even more confused.",
-        freedom: "A product, an app, a service or something we don’t have a name for yet.",
+        prompt:
+          "You look up how to start training and end up with 27 open tabs and more doubts than when you began. How could you find out what training you actually need?",
+        freedom: "A product, a service or something we don’t have a name for yet.",
+        acceptHeading: "Brilliant!",
+        acceptMessage: "Fewer gurus, please!",
+        counterLabel: "Ideas to clear the chaos",
       },
     },
   },
@@ -155,39 +174,45 @@ export const GOOD_INTENTIONS_DECK: readonly GoodIntentionsCard[] = [
     content: {
       es: {
         title: "El funeral de las buenas intenciones",
-        situation:
-          "El lunes empezaste una nueva vida. El miércoles ya había fallecido. Es tu séptima resurrección deportiva del año.",
-        challenge:
-          "Inventa algo que nos permita ayudarnos mutuamente a sobrevivir a la primera semana de entusiasmo.",
-        freedom:
-          "Físico, digital, futurista o completamente delirante. Aquí no hay inversores a los que convencer.",
+        prompt:
+          "El lunes empezaste una nueva vida. El miércoles ya había fallecido. ¿Qué te ayudaría a seguir entrenando cuando desaparece el entusiasmo inicial?",
+        freedom: "Físico, digital o completamente delirante. Aquí no hay inversores a los que convencer.",
+        acceptHeading: "¡Aleluya!",
+        acceptMessage: "¡Milagro, ha resucitado!",
+        counterLabel: "Aportaciones contra el abandono",
       },
       en: {
         title: "The funeral of good intentions",
-        situation:
-          "On Monday you started a new life. By Wednesday it had passed away. This is your seventh fitness resurrection this year.",
-        challenge: "Invent something that helps us help each other survive the first week of enthusiasm.",
-        freedom: "Physical, digital, futuristic or completely unhinged. There are no investors to impress here.",
+        prompt:
+          "On Monday you started a new life. By Wednesday it had passed away. What would help you keep training once the initial enthusiasm is gone?",
+        freedom: "Physical, digital or completely delirious. There are no investors to convince here.",
+        acceptHeading: "Hallelujah!",
+        acceptMessage: "A miracle — it’s risen!",
+        counterLabel: "Contributions against giving up",
       },
     },
   },
   {
     id: "gi-07",
-    hmw: "autonomy",
+    hmw: "consistency",
     content: {
       es: {
-        title: "El apareamiento de las agendas",
-        situation:
-          "Intentas quedar para entrenar con tres amigos. Tras 47 mensajes de WhatsApp, habéis conseguido organizar absolutamente nada.",
-        challenge: "Inventa una forma de apoyaros sin tener que sincronizar vuestras vidas.",
-        freedom: "Una app, un cacharro, un servicio o un invento que haría llorar a Google Calendar.",
+        title: "El Tetris existencial",
+        prompt:
+          "Entre el trabajo, los recados y tus obligaciones, encontrar tiempo para entrenar parece un deporte olímpico. ¿Cómo podrías encajar el ejercicio en una vida imprevisible?",
+        freedom: "Un sistema, un cacharro o un invento que haría llorar a Google Calendar.",
+        acceptHeading: "¡Genial!",
+        acceptMessage: "¡Que encajen las piezas!",
+        counterLabel: "Ideas para sobrevivir a la agenda",
       },
       en: {
-        title: "The mating dance of calendars",
-        situation:
-          "You try to plan a workout with three friends. Forty-seven WhatsApp messages later, you’ve managed to organise absolutely nothing.",
-        challenge: "Invent a way to support each other without having to sync your lives.",
-        freedom: "An app, a gadget, a service or an invention that would make Google Calendar cry.",
+        title: "Existential Tetris",
+        prompt:
+          "Between work, errands and everything else, finding time to train feels like an Olympic sport. How could you fit exercise into an unpredictable life?",
+        freedom: "A system, a gadget or an invention that would make Google Calendar cry.",
+        acceptHeading: "Great!",
+        acceptMessage: "Let the pieces fit!",
+        counterLabel: "Ideas for surviving the calendar",
       },
     },
   },
@@ -197,19 +222,21 @@ export const GOOD_INTENTIONS_DECK: readonly GoodIntentionsCard[] = [
     content: {
       es: {
         title: "Arqueología muscular",
-        situation:
-          "Llevas tres meses entrenando. No sabes si estás progresando, perdiendo el tiempo o desarrollando un músculo desconocido para la ciencia.",
-        challenge:
-          "Inventa una forma de aprovechar la experiencia de otros para entender si tu entrenamiento está funcionando.",
-        freedom:
-          "Puede ser un objeto, una solución digital o un invento que todavía pertenece a la ciencia ficción.",
+        prompt:
+          "Llevas tres meses entrenando. No sabes si estás progresando, perdiendo el tiempo o desarrollando un músculo desconocido para la ciencia. ¿Cómo podrías saber si tu entrenamiento está funcionando?",
+        freedom: "Un objeto, una solución digital o algo que todavía pertenece a la ciencia ficción.",
+        acceptHeading: "¡Fabuloso!",
+        acceptMessage: "¡Eureka, hay músculo!",
+        counterLabel: "Hallazgos para el bote de Rita",
       },
       en: {
         title: "Muscle archaeology",
-        situation:
-          "You’ve been training for three months. You don’t know whether you’re making progress, wasting your time or growing a muscle unknown to science.",
-        challenge: "Invent a way to use other people’s experience to work out whether your training is actually working.",
-        freedom: "It can be an object, a digital solution or an invention that still belongs to science fiction.",
+        prompt:
+          "You’ve been training for three months. You don’t know if you’re making progress, wasting your time or developing a muscle unknown to science. How could you tell whether your training is working?",
+        freedom: "An object, a digital solution or something that still belongs to science fiction.",
+        acceptHeading: "Fabulous!",
+        acceptMessage: "Eureka, there’s muscle!",
+        counterLabel: "Finds for Rita’s jar",
       },
     },
   },
@@ -219,18 +246,21 @@ export const GOOD_INTENTIONS_DECK: readonly GoodIntentionsCard[] = [
     content: {
       es: {
         title: "El secuestro de los martes",
-        situation:
-          "Tu compañero de entrenamiento ha decidido que ahora sois corredores. Tú solo querías hacer un poco de ejercicio, no protagonizar un documental de superación personal.",
-        challenge:
-          "Inventa una forma de compartir el apoyo deportivo sin tener que compartir las mismas ambiciones.",
+        prompt:
+          "Tu compañero de entrenamiento quiere correr una maratón. Tú solo querías hacer un poco de ejercicio. ¿Cómo podrías seguir entrenando a tu ritmo sin renunciar a la compañía?",
         freedom: "Un producto, un servicio, una app… El departamento de viabilidad está de vacaciones.",
+        acceptHeading: "¡Espléndido!",
+        acceptMessage: "¡Viva el libre albedrío!",
+        counterLabel: "Propuestas para entrenar a nuestro aire",
       },
       en: {
         title: "The Tuesday hijacking",
-        situation:
-          "Your training partner has decided you’re both runners now. You just wanted a bit of exercise, not to star in a documentary about overcoming adversity.",
-        challenge: "Invent a way to share workout support without having to share the same ambitions.",
+        prompt:
+          "Your training partner wants to run a marathon. You just wanted a bit of exercise. How could you keep training at your own pace without giving up the company?",
         freedom: "A product, a service, an app… The feasibility department is on holiday.",
+        acceptHeading: "Splendid!",
+        acceptMessage: "Long live free will!",
+        counterLabel: "Proposals for training our own way",
       },
     },
   },
@@ -240,17 +270,21 @@ export const GOOD_INTENTIONS_DECK: readonly GoodIntentionsCard[] = [
     content: {
       es: {
         title: "Testigo protegido del gimnasio",
-        situation:
-          "No sabes utilizar una máquina. Prefieres fingir que estás descansando antes que admitir públicamente que no tienes ni puta idea.",
-        challenge: "Inventa una forma de recibir ayuda de otros sin pasar por el pequeño infierno de pedirla.",
+        prompt:
+          "Finges estar descansando porque no tienes ni puta idea de cómo funciona una máquina. ¿Qué te ayudaría a utilizarla con confianza?",
         freedom: "Una app, un objeto, un servicio, un invento absurdo… Todo vale.",
+        acceptHeading: "¡Excelente!",
+        acceptMessage: "¡Aquí no ha pasado nada!",
+        counterLabel: "Ideas para entrenar sin miedo",
       },
       en: {
         title: "Gym witness protection",
-        situation:
-          "You don’t know how to use a machine. You’d rather pretend you’re resting than admit in public that you have no fucking idea.",
-        challenge: "Invent a way to get help from others without going through the small hell of asking for it.",
+        prompt:
+          "You pretend to be resting because you have no fucking idea how a machine works. What would help you use it with confidence?",
         freedom: "An app, an object, a service, an absurd invention… Anything goes.",
+        acceptHeading: "Excellent!",
+        acceptMessage: "Nothing to see here!",
+        counterLabel: "Ideas for training without fear",
       },
     },
   },

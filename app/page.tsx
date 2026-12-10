@@ -1,6 +1,5 @@
-import { Experience } from "@/components/Experience";
-import { siteConfig } from "@/lib/config";
+import { Home } from "@/components/Home";
 
 export default function Page() {
-  return <Experience ownerName={siteConfig.ownerName} privacyContact={siteConfig.privacyContact} />;
+  return <Home />;
 }

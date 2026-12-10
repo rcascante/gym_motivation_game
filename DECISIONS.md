@@ -31,3 +31,45 @@ Source of truth: *Brainstorm & Chill — Final Product, Creative & Technical Bri
 | The 10 Good Intentions cards (`lib/good-intentions-deck.ts`) fully replace the 30 original cards in the public version | Approved by Rita | The 30 originals stay in `lib/deck.ts` as historical workshop material, excluded from the future active deck |
 | Each card has a fixed id, an internal HMW (consistency / knowledge / autonomy) and ES + EN text | Ideas can be analysed by challenge later | The HMW is never shown to players (`toPlayerCard()`) |
 | Spanish text is the approved original; English titles approved: "Lower-back roulette", "The mating dance of calendars"; card 10 keeps the swear: "no fucking idea" | Keep the irreverent register | The UI and game logic are not yet wired to the new deck: waiting for the final Figma specs |
+
+## 9 Dec 2026 — Redesign v2 (branch `redesign-v2`, not deployed)
+
+Source of truth: Figma «Good Intentions — mobile» (pages Pages + Componentes). Tokens in `app/tokens.css` mirror the Figma variables (same names as their WEB code syntax).
+
+| Decision | Why |
+|---|---|
+| Only the 10 cards of `lib/good-intentions-deck.ts`; card shows title, situation, challenge (blue) and freedom | Approved deck; the 15 Figma cards were placeholders. HMW never shown in the game |
+| API receives `cardId` + `viewedCardIds`; server derives `hmw_id` from the card | Players never send or see the HMW; no DB migration needed |
+| Round, drafts (per card) and progress stored in localStorage (`gi-round-v1`) | Survive navigation and reloads, as designed |
+| Desktop game = Claude's proposal (40/60 workbench, section «Propuesta · Juego en escritorio») | Rita asked for a proposal |
+| All values even (multiples of 2) | Rita's rule |
+
+### Deviations from Figma / pending approval
+- **EN copy for research chapters, home meta line and a few labels**: Figma has ES only → proposed translations in `lib/content/en.ts`. PENDING APPROVAL.
+- **Privacy notice**: kept (legal), reachable from the write card; removed mention of the mentorship and the old name; "what I store" now says "the card it answers". PENDING APPROVAL.
+- **Error messages**: reused the approved MVP copy (no error copy in Figma).
+- **Sending state** «Enviando tu idea…» reused from MVP copy.
+- **Photo in chapter 01**: `public/carteles-recruiting.jpg`, sent by Rita (resized to 800 px).
+- **Artefact viewers** show «Captura pendiente» as in Figma; private research documents are not published.
+- **Dictation and on-screen keyboard** (Figma prototype simulations) not built: the web uses the device keyboard.
+- **Pause** opens as a dialog when tapping Investigación during a round; the full research stays one tap away and the round is kept.
+
+## 10 Dec 2026 — Rebuild from Figma v2 (branch `redesign-v2`, not deployed)
+
+| Decision | Why |
+|---|---|
+| Deck v2 (`2026-12-10-v2`): 10 cards × 6 fields (title, prompt, freedom, acceptHeading, acceptMessage, counterLabel) from Figma «Textos» | New approved deck; confirmation is per card |
+| Internal HMW kept per card; gi-07 (Tetris existencial) → consistency | Approved by Rita |
+| Desktop game = one centred 400 px column (turn + progress, card, actions); card desktop 400 × 552 min (468 on viewports ≤ 800 px high) | Figma v2 «Columna de juego» |
+| Desktop text styles: each mobile style switches to its Escritorio/* pair at ≥ 900 px | Same mapping as Figma |
+| Icons from the Figma library (Icono / *), no arrow characters in labels | Rita: icons must be a library |
+| Research copy = desktop copy (mobile adapted in Figma) | Rita |
+| Research artefacts: anonymised; «Solicitar acceso» opens a restricted Miro board (env `NEXT_PUBLIC_MIRO_*_URL`) in a new tab | Rita; the site never hosts the documents |
+| Participation time and «Ver mi resumen» removed; at 5/5 the confirmation card offers «Jugar otra ronda» | Figma v2 |
+
+### Pending approval / missing
+- EN of the new deck, research copy and viewer message: proposals in `lib/content/en.ts` and `lib/good-intentions-deck.ts`.
+- Method card 03 body «para agrupar patrones, contradicciones y necesidades.» — approved 10 Dec.
+- Artefact previews: `public/investigacion/*.jpg`, anonymised images sent by Rita, resized to 800 px so small text is not legible. All three open the same restricted Miro board (env vars can override per artefact).
+- Spanish first; English review comes after. Default language is ES until the English is reviewed (EN still available via the switch and `?lang=en`).
+- Privacy notice link in the write card is kept (not in Figma; legal).

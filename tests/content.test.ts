@@ -2,9 +2,10 @@ import { describe, expect, it } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { CARDS, cardsForChallenge, drawCard } from "@/lib/deck";
 import { HMW } from "@/lib/challenges";
-import { COPY } from "@/lib/i18n";
+import { es } from "@/lib/content/es";
+import { en } from "@/lib/content/en";
 
-describe("deck", () => {
+describe("historical workshop deck (not used by the app)", () => {
   it("has the 30 original cards with stable ids in order", () => {
     expect(CARDS).toHaveLength(30);
     CARDS.forEach((c, i) => expect(c.id).toBe(`card-${String(i + 1).padStart(2, "0")}`));
@@ -64,19 +65,21 @@ describe("copy", () => {
     expect(HMW[3].en).toBe("How might we enable people to access social support while maintaining control over when, how and at what pace they train?");
   });
 
-  it("uses the research counts from the handoff in both languages", () => {
-    for (const loc of ["en", "es"] as const) {
-      const ch = COPY[loc].research.chapters;
-      expect(ch[0].rows.map((r) => [r.value, r.total])).toEqual([[11, 12], [11, 11]]);
-      expect(ch[1].rows.map((r) => [r.value, r.total])).toEqual([[10, 12], [8, 12], [5, 12], [4, 12], [3, 12]]);
-      expect(ch[2].rows.map((r) => [r.value, r.total])).toEqual([[7, 7], [6, 7], [4, 7]]);
-      expect(COPY[loc].intro.rows.map((r) => [r.value, r.total])).toEqual([[12, 12], [11, 12]]);
+  it("uses the research figures from Figma in both languages", () => {
+    for (const c of [es, en]) {
+      expect(c.research.method.cards.map((m) => m.figure)).toEqual(["21", "12", "5"]);
+      expect(c.research.data.discoveries).toHaveLength(3);
     }
+  });
+
+  it("never mentions the mentorship or the old name", () => {
+    const all = JSON.stringify([es, en]);
+    expect(all).not.toMatch(/mentor|Uzo|Brainstorm & Chill/i);
   });
 
   it("has the same shape in English and Spanish", () => {
     const keys = (o: object): string[] =>
       Object.entries(o).flatMap(([k, v]) => (v && typeof v === "object" && !Array.isArray(v) ? keys(v).map((s) => `${k}.${s}`) : [k]));
-    expect(keys(COPY.es).sort()).toEqual(keys(COPY.en).sort());
+    expect(keys(es).sort()).toEqual(keys(en).sort());
   });
 });
