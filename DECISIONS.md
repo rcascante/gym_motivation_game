@@ -73,3 +73,9 @@ Source of truth: Figma «Good Intentions — mobile» (pages Pages + Componentes
 - Artefact previews: `public/investigacion/*.jpg`, anonymised images sent by Rita, resized to 800 px so small text is not legible. All three open the same restricted Miro board (env vars can override per artefact).
 - Spanish first; English review comes after. Default language is ES until the English is reviewed (EN still available via the switch and `?lang=en`).
 - Privacy notice link in the write card is kept (not in Figma; legal).
+
+### 10 Dec 2026 — review fixes
+- Home: content centred vertically; signature centred.
+- Nav «Investigación» always goes to /investigacion (round is kept). The pause sheet is removed. PENDING: «¿Seguro que quieres salir?» modal during a round (design to come).
+- Chapter 03 ends like Figma: centred closing block without box and no chapter footer.
+- Viewer: the artefact's anonymised preview is the background of the access area, behind a paper veil.

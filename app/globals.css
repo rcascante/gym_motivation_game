@@ -536,10 +536,12 @@ main {
 .inicio {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: var(--espacio-32);
   max-width: 393px;
+  min-height: calc(100dvh - 68px - 76px);
   margin: 0 auto;
-  padding: var(--espacio-48) var(--layout-margen-movil) var(--espacio-24);
+  padding: var(--espacio-24) var(--layout-margen-movil);
 }
 .inicio__carta {
   display: flex;
@@ -548,7 +550,7 @@ main {
   white-space: pre-line;
 }
 .inicio__firma {
-  align-self: flex-end;
+  align-self: center;
   margin-top: var(--espacio-16);
 }
 .inicio__accion {
@@ -560,7 +562,7 @@ main {
 @media (min-width: 900px) {
   .inicio {
     max-width: 560px;
-    padding-top: var(--espacio-48);
+    min-height: calc(100dvh - 68px - var(--espacio-64));
   }
   .inicio__accion .boton {
     width: 240px;
@@ -797,14 +799,22 @@ main {
   }
 }
 
-.carta-rita {
+/* Detrás del juego / Carta de Rita: closing block, centred, no box (Figma v2). */
+.cierre-rita {
   display: flex;
   flex-direction: column;
-  gap: var(--espacio-12);
-  padding: var(--espacio-24);
-  background: var(--color-fondo-superficie);
-  border: var(--grosor-borde) solid var(--color-borde-fuerte);
-  border-radius: var(--radio-lg);
+  align-items: center;
+  gap: var(--espacio-8);
+  padding-top: var(--espacio-32);
+  text-align: center;
+}
+.cierre-rita__mensaje {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+}
+.cierre-rita__firma {
+  padding: var(--espacio-32) 0;
 }
 
 /* ——— Detrás del juego / Pestaña + carrusel ——— */
@@ -926,6 +936,10 @@ main {
   color: var(--color-icono-principal);
 }
 .visor__area {
+  position: relative;
+  isolation: isolate;
+  background-size: cover;
+  background-position: top center;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -985,4 +999,15 @@ main {
   height: 100%;
   object-fit: cover;
   object-position: top center;
+}
+
+/* The viewer shows the artefact's anonymised preview behind a paper veil. */
+.visor__area::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-fondo-superficie);
+  opacity: 0.8;
+  border-radius: inherit;
 }

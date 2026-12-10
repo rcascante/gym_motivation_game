@@ -66,7 +66,7 @@ export function Chapter({ slug }: { slug: ChapterSlug }) {
       {slug === "origen" && <Origin t={t} />}
       {slug === "investigacion" && <Method t={t} />}
       {slug === "datos" && <Data t={t} />}
-      <ChapterFooter t={t} next={i < 2 ? i + 1 : null} />
+      {slug !== "datos" && <ChapterFooter t={t} next={i + 1} />}
     </article>
   );
 }
@@ -135,7 +135,7 @@ function Viewer({ t, card, onClose }: { t: Copy; card: MethodCard | null; onClos
           <h2 id="visor-titulo" className="t-titular-m">
             {card.artefact}
           </h2>
-          <div className="visor__area">
+          <div className="visor__area" style={{ backgroundImage: `url(/investigacion/${card.artefactKey}.jpg)` }}>
             <p className="t-texto-m">{t.research.viewer.message}</p>
             {href ? (
               <a className="boton boton--principal t-boton" href={href} target="_blank" rel="noopener noreferrer">
@@ -220,19 +220,20 @@ function Data({ t }: { t: Copy }) {
           <DiscoveryCard key={x.tab} d={x} />
         ))}
       </div>
-      <section className="carta-rita" aria-labelledby="rita-titulo">
-        <h2 id="rita-titulo" className="t-titular-m t--escritorio">
+      <section className="cierre-rita" aria-labelledby="rita-titulo">
+        <h2 id="rita-titulo" className="t-titular-m">
           {d.closingTitle}
         </h2>
-        {d.closing.map((p) => (
-          <p key={p} className="t-texto-l t--escritorio">
-            {p}
-          </p>
-        ))}
-        <p className="t-texto-l t--escritorio">{d.invitation}</p>
-        <p className="t-mano-firma texto-acento">{d.signature}</p>
+        <div className="cierre-rita__mensaje">
+          {d.closing.map((p) => (
+            <p key={p} className="t-texto-m">
+              {p}
+            </p>
+          ))}
+        </div>
+        <p className="t-etiqueta-m">{d.invitation}</p>
+        <p className="t-mano-firma texto-acento cierre-rita__firma">{d.signature}</p>
         <Button
-          className="boton--ancho-movil"
           onClick={() => {
             if (!isActive(round)) startRound();
             router.push("/jugar");
@@ -240,8 +241,8 @@ function Data({ t }: { t: Copy }) {
         >
           {d.play}
         </Button>
+        <p className="t-texto-xs texto-secundario">{d.note}</p>
       </section>
-      <p className="t-texto-xs texto-secundario">{d.note}</p>
     </>
   );
 }
