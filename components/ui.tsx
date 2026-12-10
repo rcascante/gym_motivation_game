@@ -147,7 +147,8 @@ export function Carousel<T>({
 
   return (
     <div className="carrusel">
-      <div className="pestanas" role="tablist" aria-label={label}>
+      <div className="pestanas" role="tablist" aria-label={label} style={{ "--n": items.length, "--i": active } as React.CSSProperties}>
+        <span className="pestanas__indicador" aria-hidden="true" />
         {items.map((item, i) => (
           <button
             key={i}

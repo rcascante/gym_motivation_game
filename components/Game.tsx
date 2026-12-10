@@ -265,7 +265,9 @@ export function Game({ ownerName, privacyContact }: { ownerName: string; privacy
             {progress}
           </div>
         )}
-        <div className="juego__mesa">{content}</div>
+        <div className="juego__mesa" key={`${round.step}-${id}`}>
+          {content}
+        </div>
         <div className="juego__acciones">{actions}</div>
       </div>
       <p className="sr-only" aria-live="polite">

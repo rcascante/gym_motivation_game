@@ -314,6 +314,9 @@ main {
 .progreso__marca--activa {
   background: var(--color-marca-activa);
 }
+.progreso__marca {
+  transition: background-color 250ms ease 150ms;
+}
 .progreso__contador {
   color: var(--color-texto-acento);
 }
@@ -856,7 +859,19 @@ main {
 }
 .pestana--seleccionada {
   color: var(--color-texto-acento);
-  box-shadow: inset 0 calc(-1 * var(--grosor-borde)) 0 var(--color-marca-activa);
+}
+.pestanas {
+  position: relative;
+}
+.pestanas__indicador {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: calc(100% / var(--n));
+  height: var(--grosor-borde);
+  background: var(--color-marca-activa);
+  transform: translateX(calc(100% * var(--i)));
+  transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .carrusel__pista {
   display: flex;
@@ -1022,4 +1037,48 @@ main {
   background: var(--color-fondo-superficie);
   opacity: 0.8;
   border-radius: inherit;
+}
+
+/* ——— Motion (responds to the player's actions; off with reduced motion) ———
+   The card is a physical object: it is dealt from the deck, flipped to write,
+   and stamped when the idea is saved. All end at the card's 1° tilt. */
+
+@keyframes carta-reparte {
+  from { opacity: 0; transform: translate(48px, -12px) rotate(7deg); }
+  to   { opacity: 1; transform: translate(0, 0) rotate(1deg); }
+}
+@keyframes carta-voltea {
+  from { opacity: 0.4; transform: perspective(1200px) rotateY(-90deg) rotate(1deg); }
+  to   { opacity: 1; transform: perspective(1200px) rotateY(0deg) rotate(1deg); }
+}
+@keyframes carta-sella {
+  from { opacity: 0; transform: scale(0.96) rotate(1deg); }
+  to   { opacity: 1; transform: scale(1) rotate(1deg); }
+}
+@keyframes dialogo-entra {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes velo-entra {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.juego--turn .carta { animation: carta-reparte 350ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.juego--write .carta { animation: carta-voltea 400ms cubic-bezier(0.2, 0.8, 0.2, 1) both; transform-origin: center; }
+.juego--saved .carta,
+.juego--closed .carta { animation: carta-sella 250ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.dialogo[open] { animation: dialogo-entra 160ms ease-out both; }
+.dialogo[open]::backdrop { animation: velo-entra 160ms ease-out both; }
+.boton { transition: background-color 120ms ease, border-color 120ms ease, transform 100ms ease; }
+.boton:active:not(:disabled) { transform: scale(0.98); }
+
+@media (prefers-reduced-motion: reduce) {
+  .juego .carta,
+  .dialogo[open],
+  .dialogo[open]::backdrop { animation: none; }
+  .pestanas__indicador,
+  .progreso__marca,
+  .boton { transition: none; }
+  .boton:active:not(:disabled) { transform: none; }
 }
