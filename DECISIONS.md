@@ -96,3 +96,12 @@ OG image, favicon (still the old Brainstorm & Chill assets), per-page titles, 40
 - **New illustrations:** constancia (two calendars), confianza (posture correction) and autonomía (advice bubbles), at 80 px.
 - **Mobile carousels** (Descubrimientos and La investigación): no tabs. Three 8 px dots, clickable (24 px hit area) and synced to scroll.
 - **Figma:** component «Detrás del juego / Carta de insight» (Cara × Formato). The proposal screens live in Pantallas › «Propuesta · Tarjetas de insight». Separators stay at 1 px. The multiples-of-2 rule applies to type, spacing and element sizes, not to illustration strokes.
+
+### 10 Dec 2026: motion pass (approved, following the `animate` skill)
+- **Tokens:** `--ease-out`, `--ease-in-out` and durations of 160, 200, 250 and 420 ms. Every animation uses them.
+- **Feedback:** buttons scale to 0.97 on press. Chapter cards lift 2 px on hover and their arrow moves 4 px. The text field eases its border colour. All hover effects only apply with a mouse.
+- **Navigation:** the selected-section background slides between items. After a client navigation, the page content fades in and rises 8 px. The first load does not animate.
+- **Home:** on the first visit, the letter, the signature and the CTA enter with a 50–220 ms stagger.
+- **Dialogs:** scale and fade on both enter and exit (`@starting-style` and `allow-discrete`).
+- **Reduced motion:** fewer and gentler. Movement is removed, fades stay, and the insight card flip becomes an instant swap.
+- **Not animated:** the language switch, keyboard actions, and content appearing on scroll.

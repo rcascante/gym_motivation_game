@@ -15,9 +15,7 @@ html {
   html {
     scroll-behavior: auto;
   }
-  * {
-    transition: none !important;
-  }
+  /* Fewer, gentler: movement goes, fades stay — targeted rules at the end of the file. */
 }
 
 body {
@@ -129,9 +127,31 @@ main:focus {
 }
 
 .nav-global {
+  position: relative;
   display: flex;
   justify-content: space-between;
   gap: var(--espacio-8);
+}
+/* Selected-section background; slides between items once measured. */
+.nav-global__indicador {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: var(--radio-md);
+  background: var(--color-fondo-interaccion);
+  opacity: 0;
+  pointer-events: none;
+}
+.nav-global--lista .nav-global__indicador {
+  transition: transform var(--duracion-media) var(--ease-in-out), opacity 150ms ease;
+}
+.nav-global__indicador[data-visible="true"] {
+  opacity: 1;
+}
+.nav-global__acceso {
+  position: relative;
+  transition: background-color 150ms ease, color 150ms ease;
 }
 .nav-global__acceso {
   flex: 1 1 0;
@@ -150,15 +170,19 @@ main:focus {
   text-decoration: none;
   cursor: pointer;
 }
-.nav-global__acceso:hover {
-  background: var(--color-fondo-interaccion);
+@media (hover: hover) and (pointer: fine) {
+  .nav-global__acceso:hover {
+    background: var(--color-fondo-interaccion);
+  }
 }
 .nav-global__acceso:active {
   background: var(--color-fondo-pulsado);
 }
 .nav-global__acceso--seleccionado {
-  background: var(--color-fondo-interaccion);
   color: var(--color-texto-acento);
+}
+.nav-global:not(.nav-global--lista) .nav-global__acceso--seleccionado {
+  background: var(--color-fondo-interaccion);
 }
 
 main {
@@ -200,7 +224,7 @@ main {
   text-decoration: none;
   text-align: center;
   cursor: pointer;
-  transition: background-color 120ms ease, box-shadow 120ms ease;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease, transform var(--duracion-pulsar) var(--ease-out);
 }
 .boton__icono {
   display: inline-flex;
@@ -215,8 +239,10 @@ main {
   background: var(--color-fondo-accion);
   color: var(--color-texto-sobre-accion);
 }
-.boton--principal:hover:not(:disabled) {
-  border-color: var(--color-borde-fuerte);
+@media (hover: hover) and (pointer: fine) {
+  .boton--principal:hover:not(:disabled) {
+    border-color: var(--color-borde-fuerte);
+  }
 }
 .boton--principal:active:not(:disabled) {
   background: var(--color-texto-principal);
@@ -234,8 +260,10 @@ main {
   border-color: var(--color-borde-fuerte);
   color: var(--color-texto-principal);
 }
-.boton--secundario:hover:not(:disabled) {
-  background: var(--color-fondo-interaccion);
+@media (hover: hover) and (pointer: fine) {
+  .boton--secundario:hover:not(:disabled) {
+    background: var(--color-fondo-interaccion);
+  }
 }
 .boton--secundario:active:not(:disabled) {
   background: var(--color-fondo-pulsado);
@@ -254,8 +282,10 @@ main {
   color: var(--color-texto-principal);
   border-radius: var(--radio-sm);
 }
-.boton--enlace:hover {
-  color: var(--color-texto-acento);
+@media (hover: hover) and (pointer: fine) {
+  .boton--enlace:hover {
+    color: var(--color-texto-acento);
+  }
 }
 .boton--enlace:active {
   background: var(--color-fondo-pulsado);
@@ -287,8 +317,10 @@ main {
   text-decoration: none;
   cursor: pointer;
 }
-.boton-atras:hover {
-  background: var(--color-fondo-interaccion);
+@media (hover: hover) and (pointer: fine) {
+  .boton-atras:hover {
+    background: var(--color-fondo-interaccion);
+  }
 }
 .boton-atras:active {
   background: var(--color-fondo-pulsado);
@@ -504,6 +536,7 @@ main {
   color: var(--color-texto-principal);
   border: var(--grosor-borde) solid var(--color-borde-fuerte);
   border-radius: var(--radio-md);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 .campo__area::placeholder {
   color: var(--color-texto-secundario);
@@ -604,9 +637,15 @@ main {
   border: var(--grosor-borde) solid var(--color-borde-fuerte);
   border-radius: var(--radio-lg);
   text-decoration: none;
+  transition: background-color 150ms ease, transform var(--duracion-rapida) var(--ease-out);
 }
-.tarjeta-capitulo:hover {
-  background: var(--color-fondo-interaccion);
+.tarjeta-capitulo:active {
+  transform: scale(0.98);
+}
+@media (hover: hover) and (pointer: fine) {
+  .tarjeta-capitulo:hover {
+    background: var(--color-fondo-interaccion);
+  }
 }
 .tarjeta-capitulo__texto {
   display: flex;
@@ -615,6 +654,12 @@ main {
 }
 .tarjeta-capitulo__flecha {
   display: inline-flex;
+  transition: transform var(--duracion-rapida) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .tarjeta-capitulo:hover { transform: translateY(-2px); }
+  .tarjeta-capitulo:hover:active { transform: translateY(-2px) scale(0.98); }
+  .tarjeta-capitulo:hover .tarjeta-capitulo__flecha { transform: translateX(4px); }
 }
 .tarjeta-capitulo__flecha svg,
 .boton-atras svg {
@@ -657,8 +702,10 @@ main {
   border-radius: var(--radio-pill);
   text-decoration: none;
 }
-.cabecera-capitulo:hover .boton-atras {
-  background: var(--color-fondo-interaccion);
+@media (hover: hover) and (pointer: fine) {
+  .cabecera-capitulo:hover .boton-atras {
+    background: var(--color-fondo-interaccion);
+  }
 }
 .cabecera-capitulo__nombre {
   color: var(--color-texto-acento);
@@ -779,8 +826,10 @@ main {
   border-radius: var(--radio-md);
   cursor: pointer;
 }
-.tarjeta-investigacion__vista:hover {
-  background: var(--color-fondo-interaccion);
+@media (hover: hover) and (pointer: fine) {
+  .tarjeta-investigacion__vista:hover {
+    background: var(--color-fondo-interaccion);
+  }
 }
 .tarjeta-investigacion__acceso {
   align-self: flex-start;
@@ -877,10 +926,12 @@ main {
   height: 8px;
   border-radius: 50%;
   background: var(--color-marca-posicion);
-  transition: background-color 200ms ease-out, transform 200ms ease-out;
+  transition: background-color var(--duracion-rapida) ease, transform var(--duracion-rapida) var(--ease-out);
 }
-.carrusel__marca:hover span {
-  transform: scale(1.25);
+@media (hover: hover) and (pointer: fine) {
+  .carrusel__marca:hover span {
+    transform: scale(1.25);
+  }
 }
 .carrusel__marca--activa span {
   background: var(--color-marca-activa);
@@ -901,7 +952,7 @@ main {
   display: grid;
   height: 100%;
   transform-style: preserve-3d;
-  transition: transform 420ms cubic-bezier(0.45, 0, 0.2, 1);
+  transition: transform var(--duracion-giro) var(--ease-in-out);
 }
 .insight--dorso .insight__giro {
   transform: rotateY(180deg);
@@ -969,8 +1020,10 @@ main {
 .pausa h2 a {
   text-decoration: none;
 }
-.pausa h2 a:hover {
-  text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+  .pausa h2 a:hover {
+    text-decoration: underline;
+  }
 }
 .pausa__hallazgos {
   display: flex;
@@ -1095,33 +1148,86 @@ main {
   from { opacity: 0; transform: scale(0.96) rotate(1deg); }
   to   { opacity: 1; transform: scale(1) rotate(1deg); }
 }
-@keyframes dialogo-entra {
-  from { opacity: 0; transform: scale(0.97); }
-  to   { opacity: 1; transform: scale(1); }
-}
-@keyframes velo-entra {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
 
-.juego--turn .carta { animation: carta-reparte 350ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-.juego--write .carta { animation: carta-voltea 400ms cubic-bezier(0.2, 0.8, 0.2, 1) both; transform-origin: center; }
+.juego--turn .carta { animation: carta-reparte 350ms var(--ease-out) both; }
+.juego--write .carta { animation: carta-voltea 400ms var(--ease-out) both; transform-origin: center; }
 .juego--saved .carta,
-.juego--closed .carta { animation: carta-sella 250ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-.dialogo[open] { animation: dialogo-entra 160ms ease-out both; }
-.dialogo[open]::backdrop { animation: velo-entra 160ms ease-out both; }
-.boton { transition: background-color 120ms ease, border-color 120ms ease, transform 100ms ease; }
-.boton:active:not(:disabled) { transform: scale(0.98); }
+.juego--closed .carta { animation: carta-sella var(--duracion-media) var(--ease-out) both; }
+/* Modal: centred, scale + fade on enter and exit (no trigger origin). */
+.dialogo {
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity var(--duracion-media) var(--ease-out),
+    transform var(--duracion-media) var(--ease-out),
+    overlay var(--duracion-media) allow-discrete,
+    display var(--duracion-media) allow-discrete;
+}
+.dialogo[open] {
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  .dialogo[open] { opacity: 0; transform: scale(0.96); }
+}
+.dialogo::backdrop {
+  opacity: 0;
+  transition:
+    opacity var(--duracion-media) var(--ease-out),
+    overlay var(--duracion-media) allow-discrete,
+    display var(--duracion-media) allow-discrete;
+}
+.dialogo[open]::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  .dialogo[open]::backdrop { opacity: 0; }
+}
+.boton:active:not(:disabled) { transform: scale(0.97); }
 
 @media (prefers-reduced-motion: reduce) {
-  .juego .carta,
-  .dialogo[open],
-  .dialogo[open]::backdrop { animation: none; }
-  .progreso__marca,
-  .boton { transition: none; }
+  .juego .carta { animation-name: fundido; }
+  .dialogo,
+  .dialogo[open] { transform: none; }
   .boton:active:not(:disabled) { transform: none; }
 }
 
 .icono-descubrimiento {
   flex: none;
+}
+
+/* ——— Cambio de página y bienvenida ——— */
+
+@keyframes pagina-entra {
+  from { opacity: 0; transform: translateY(8px); }
+}
+@keyframes fundido {
+  from { opacity: 0; }
+}
+.pagina--entra {
+  animation: pagina-entra var(--duracion-media) var(--ease-out) backwards;
+}
+/* First visit to the home: one orchestrated entrance, non-uniform stagger. */
+.inicio--intro .inicio__carta > *,
+.inicio--intro .inicio__accion {
+  animation: pagina-entra 300ms var(--ease-out) backwards;
+}
+.inicio--intro .inicio__carta > :nth-child(3) { animation-delay: 50ms; }
+.inicio--intro .inicio__carta > :nth-child(4) { animation-delay: 90ms; }
+.inicio--intro .inicio__carta > :nth-child(5) { animation-delay: 120ms; }
+.inicio--intro .inicio__carta > :nth-child(n + 6) { animation-delay: 150ms; }
+.inicio--intro .inicio__accion { animation-delay: 220ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pagina--entra,
+  .inicio--intro .inicio__carta > *,
+  .inicio--intro .inicio__accion { animation-name: fundido; }
+  .tarjeta-capitulo,
+  .tarjeta-capitulo__flecha,
+  .tarjeta-capitulo:hover,
+  .tarjeta-capitulo:active { transform: none; }
+  .nav-global--lista .nav-global__indicador { transition: opacity 150ms ease; }
+  .insight__giro { transition: none; }
+  .carrusel__marca span,
+  .carrusel__marca:hover span { transform: none; }
 }

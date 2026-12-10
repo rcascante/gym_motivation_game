@@ -65,6 +65,14 @@
   --layout-ancho-escritorio: 1200px;
   --layout-margen-movil: 16px;
 
+  /* Movimiento (skill animate · Emil Kowalski) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);      /* entrar / salir */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);  /* mover o girar en pantalla */
+  --duracion-pulsar: 160ms;
+  --duracion-rapida: 200ms;
+  --duracion-media: 250ms;
+  --duracion-giro: 420ms;
+
   /* Tipografía */
   --font-texto: "Schibsted Grotesk", system-ui, sans-serif;
   --font-mano: "Gochi Hand", "Comic Sans MS", cursive;

@@ -12,3 +12,8 @@ private/
 research-private/
 *.handoff.md
 Research-to-Design-Handoff*.md
+
+# Agent skills (local tooling)
+.agents/
+.claude/
+skills-lock.json
