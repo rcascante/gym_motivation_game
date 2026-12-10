@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useId, useRef, useState } from "react";
 import { useApp } from "./AppProvider";
-import { ArrowRightIcon, ArrowUpRightIcon, Calendar, CloseIcon } from "./Illustrations";
+import { ArrowRightIcon, ArrowUpRightIcon, CloseIcon, RotateIcon } from "./Illustrations";
+import { ChapterIcon, DiscoveryIcon } from "./Icons";
 import { researchLinks } from "@/lib/config";
 import { Button, ButtonLink, Carousel, ChapterHeader, Dialog } from "./ui";
 import type { Copy, Discovery, MethodCard } from "@/lib/content/types";
@@ -24,7 +25,7 @@ export function ResearchIndex() {
         {t.research.chapters.map((c) => (
           <li key={c.slug}>
             <Link href={`/investigacion/${c.slug}`} className="tarjeta-capitulo">
-              <Calendar size={64} />
+              <ChapterIcon slug={c.slug} />
               <span className="tarjeta-capitulo__texto">
                 <span className="t-etiqueta-s texto-acento">{c.number}</span>
                 <span className="t-titular-xs">{c.title}</span>
@@ -189,13 +190,53 @@ function Method({ t }: { t: Copy }) {
   );
 }
 
-function DiscoveryCard({ d }: { d: Discovery }) {
+type InsightLabels = Pick<Copy["research"]["data"], "thoughtLabel" | "foundLabel" | "questionLabel" | "flipToQuestion" | "flipBack">;
+
+/** Detrás del juego / Carta de insight: two stacked faces that flip on the Y axis.
+ * Both faces share one grid cell, so the card is as tall as its tallest face and never jumps. */
+function InsightCard({ d, index, l }: { d: Discovery; index: number; l: InsightLabels }) {
+  const [back, setBack] = useState(false);
+  const frontBtn = useRef<HTMLButtonElement>(null);
+  const backBtn = useRef<HTMLButtonElement>(null);
+  const id = useId();
+  const flip = (toBack: boolean) => {
+    setBack(toBack);
+    // Keep keyboard focus on the action, which sits in the same spot on both faces.
+    requestAnimationFrame(() => (toBack ? backBtn : frontBtn).current?.focus({ preventScroll: true }));
+  };
   return (
-    <div className="tarjeta-investigacion tarjeta-descubrimiento">
-      <h3 className="t-titular-s">{d.title}</h3>
-      <p className="t-texto-m">{d.interpretation}</p>
-      <hr className="carta__separador" />
-      <p className="t-etiqueta-m texto-acento">{d.question}</p>
+    <div className={`insight${back ? " insight--dorso" : ""}`}>
+      <div className="insight__giro">
+        <section className="insight__cara tarjeta-investigacion" aria-labelledby={`${id}-t`} inert={back ? true : undefined}>
+          <DiscoveryIcon index={index} />
+          <h3 id={`${id}-t`} className="t-titular-s">
+            {d.title}
+          </h3>
+          <div className="insight__bloque">
+            <p className="t-etiqueta-m insight__etiqueta">{l.thoughtLabel}</p>
+            <p className="t-texto-m insight__texto">{d.thought}</p>
+          </div>
+          <div className="insight__bloque">
+            <p className="t-etiqueta-m insight__etiqueta">{l.foundLabel}</p>
+            <p className="t-texto-m insight__texto">{d.found}</p>
+          </div>
+          <Button kind="enlace" className="insight__accion" iconStart={<RotateIcon />} onClick={() => flip(true)} ref={frontBtn}>
+            {l.flipToQuestion}
+          </Button>
+        </section>
+        <section className="insight__cara insight__cara--dorso tarjeta-investigacion" aria-labelledby={`${id}-q`} inert={back ? undefined : true}>
+          <DiscoveryIcon index={index} />
+          <div className="insight__pregunta">
+            <p className="t-mano-l texto-acento">{l.questionLabel}</p>
+            <p id={`${id}-q`} className="t-titular-s">
+              {d.question}
+            </p>
+          </div>
+          <Button kind="enlace" className="insight__accion" iconStart={<RotateIcon />} onClick={() => flip(false)} ref={backBtn}>
+            {l.flipBack}
+          </Button>
+        </section>
+      </div>
     </div>
   );
 }
@@ -212,11 +253,11 @@ function Data({ t }: { t: Copy }) {
         <p className="t-entradilla capitulo__entradilla">{d.lede}</p>
       </div>
       <div className="solo-movil">
-        <Carousel items={d.discoveries} label={d.tabsLabel} tab={(x) => x.tab} active={tab} onChange={setTab} render={(x) => <DiscoveryCard d={x} />} />
+        <Carousel items={d.discoveries} label={d.tabsLabel} tab={(x) => x.tab} active={tab} onChange={setTab} render={(x, i) => <InsightCard d={x} index={i} l={d} />} />
       </div>
-      <div className="solo-escritorio rejilla-tres">
-        {d.discoveries.map((x) => (
-          <DiscoveryCard key={x.tab} d={x} />
+      <div className="solo-escritorio rejilla-tres rejilla-insights">
+        {d.discoveries.map((x, i) => (
+          <InsightCard key={x.tab} d={x} index={i} l={d} />
         ))}
       </div>
       <section className="cierre-rita" aria-labelledby="rita-titulo">

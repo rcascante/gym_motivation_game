@@ -29,7 +29,7 @@ export function Button({
   iconEnd,
   children,
   ...props
-}: { kind?: ButtonKind } & IconSlots & React.ButtonHTMLAttributes<HTMLButtonElement>) {
+}: { kind?: ButtonKind } & IconSlots & React.ComponentPropsWithRef<"button">) {
   return (
     <button type="button" className={cls(kind, className)} {...props}>
       {withIcons(children, { iconStart, iconEnd })}
@@ -108,13 +108,13 @@ export function Carousel<T>({
 }: {
   items: T[];
   label: string;
+  /** Short name of each item; names the position marks for assistive tech. */
   tab: (item: T) => string;
   render: (item: T, i: number) => React.ReactNode;
   active: number;
   onChange: (i: number) => void;
 }) {
   const track = useRef<HTMLDivElement>(null);
-  const pid = label.normalize("NFD").replace(/[^\w]+/g, "-").toLowerCase();
   const fromScroll = useRef(false);
 
   useEffect(() => {
@@ -122,15 +122,20 @@ export function Carousel<T>({
       fromScroll.current = false;
       return;
     }
-    const el = track.current?.children[active] as HTMLElement | undefined;
-    if (el && track.current) track.current.scrollTo({ left: el.offsetLeft - track.current.offsetLeft, behavior: "smooth" });
+    const t = track.current;
+    const el = t?.children[active] as HTMLElement | undefined;
+    if (el && t) {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      t.scrollTo({ left: el.offsetLeft - t.offsetLeft, behavior: reduce ? "auto" : "smooth" });
+    }
   }, [active]);
 
   const onScroll = () => {
     const t = track.current;
     if (!t) return;
-    const w = (t.children[0] as HTMLElement | undefined)?.offsetWidth ?? 1;
-    const i = Math.round(t.scrollLeft / w);
+    const first = t.children[0] as HTMLElement | undefined;
+    const step = (first?.offsetWidth ?? 1) + parseFloat(getComputedStyle(t).columnGap || "0");
+    const i = Math.round(t.scrollLeft / step);
     if (i !== active && i >= 0 && i < items.length) {
       fromScroll.current = true;
       onChange(i);
@@ -138,44 +143,40 @@ export function Carousel<T>({
   };
 
   const onKey = (e: React.KeyboardEvent) => {
+    if (e.target !== e.currentTarget) return;
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
     e.preventDefault();
-    const next = (active + (e.key === "ArrowRight" ? 1 : items.length - 1)) % items.length;
-    onChange(next);
-    (e.currentTarget.parentElement?.children[next] as HTMLElement | undefined)?.focus();
+    onChange(Math.min(items.length - 1, Math.max(0, active + (e.key === "ArrowRight" ? 1 : -1))));
   };
 
   return (
-    <div className="carrusel">
-      <div className="pestanas" role="tablist" aria-label={label} style={{ "--n": items.length, "--i": active } as React.CSSProperties}>
-        <span className="pestanas__indicador" aria-hidden="true" />
+    <div className="carrusel" role="region" aria-roledescription="carrusel" aria-label={label}>
+      <div className="carrusel__pista" ref={track} onScroll={onScroll} onKeyDown={onKey} tabIndex={0}>
         {items.map((item, i) => (
-          <button
+          <div
             key={i}
-            type="button"
-            role="tab"
-            id={`${pid}-tab-${i}`}
-            aria-selected={i === active}
-            aria-controls={`${pid}-panel-${i}`}
-            tabIndex={i === active ? 0 : -1}
-            className={`pestana t-texto-m${i === active ? " pestana--seleccionada" : ""}`}
-            onClick={() => onChange(i)}
-            onKeyDown={onKey}
+            className="carrusel__panel"
+            role="group"
+            aria-roledescription="diapositiva"
+            aria-label={`${tab(item)} · ${i + 1}/${items.length}`}
+            inert={i !== active ? true : undefined}
           >
-            {tab(item)}
-          </button>
-        ))}
-      </div>
-      <div className="carrusel__pista" ref={track} onScroll={onScroll} tabIndex={0} aria-label={label}>
-        {items.map((item, i) => (
-          <div key={i} className="carrusel__panel" role="tabpanel" id={`${pid}-panel-${i}`} aria-labelledby={`${pid}-tab-${i}`} inert={i !== active ? true : undefined}>
             {render(item, i)}
           </div>
         ))}
       </div>
-      <div className="carrusel__posicion" aria-hidden="true">
-        {items.map((_, i) => (
-          <span key={i} className={i === active ? "activa" : ""} />
+      <div className="carrusel__posicion">
+        {items.map((item, i) => (
+          <button
+            key={i}
+            type="button"
+            className={`carrusel__marca${i === active ? " carrusel__marca--activa" : ""}`}
+            aria-label={tab(item)}
+            aria-current={i === active ? "true" : undefined}
+            onClick={() => onChange(i)}
+          >
+            <span aria-hidden="true" />
+          </button>
         ))}
       </div>
     </div>

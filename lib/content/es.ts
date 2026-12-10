@@ -130,26 +130,31 @@ export const es: Copy = {
       discoveries: [
         {
           tab: "Constancia",
-          title: "Es más fácil saltarse un entrenamiento cuando nadie te espera.",
-          interpretation:
-            "Pensaba que entrenar con otros nos ayudaba a mantener la motivación. Descubrí que, para algunos, lo importante no era tanto la motivación como el compromiso adquirido con otra persona.",
+          title: "De la motivación al compromiso.",
+          thought: "Entrenar con otras personas nos ayudaba a mantener la motivación.",
+          found: "Motivos para entrenar ya tenemos. Para algunos, lo que marca la diferencia es saber que alguien les espera.",
           question: "¿Cómo podríamos transformar las buenas intenciones en compromisos compartidos que favorezcan la constancia?",
         },
         {
           tab: "Confianza",
-          title: "Saber qué ejercicio hacer no significa saber hacerlo bien.",
-          interpretation:
-            "Pensaba que la ayuda de otros podía aumentar nuestra confianza. Descubrí que una dificultad concreta era no saber evaluar ni corregir nuestra propia técnica, incluso teniendo experiencia.",
+          title: "Saber no es saber hacer.",
+          thought: "La ayuda de otros nos permitiría aprender a utilizar las máquinas del gimnasio.",
+          found: "Incluso teniendo experiencia, hay personas que no saben si están ejecutando bien un ejercicio ni cómo corregirse.",
           question: "¿Cómo podríamos aprovechar el conocimiento y el feedback de otros para entrenar correctamente y con confianza?",
         },
         {
           tab: "Autonomía",
-          title: "Entrenar solo no significa querer hacerlo todo solo.",
-          interpretation:
-            "Pensaba que quienes entrenaban solos dependían principalmente de sus propias estrategias. Descubrí que también se habían beneficiado de la ayuda de otros, sin renunciar a su independencia.",
+          title: "Entrenar solo no significa hacerlo todo solo.",
+          thought: "Quienes entrenaban solos mantenían sus rutinas gracias a sus hábitos y estrategias personales.",
+          found: "Valoraban entrenar a su aire, pero también se habían beneficiado de los conocimientos y consejos de otras personas.",
           question: "¿Cómo podríamos recibir apoyo sin renunciar a decidir cuándo, cómo y a qué ritmo entrenamos?",
         },
       ],
+      thoughtLabel: "Pensaba que…",
+      foundLabel: "Descubrí que…",
+      questionLabel: "Una nueva pregunta",
+      flipToQuestion: "¿Y ahora qué?",
+      flipBack: "Volver al hallazgo",
       closingTitle: "Tengo preguntas. Me faltan cerebros.",
       closing: [
         "Esta vez quiero explorar las alternativas antes de enamorarme de una solución.",

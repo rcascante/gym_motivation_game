@@ -58,26 +58,6 @@ export function Calendar({ size = 78 }: { size?: number }) {
 const icon = { width: 20, height: 20, viewBox: "0 0 20 20", fill: "none", "aria-hidden": true, focusable: false } as const;
 const line = { ...ink, strokeWidth: 1.66667 };
 
-export const HomeIcon = () => (
-  <svg {...icon}>
-    <path d="M12.5 17.5V10.833C12.5 10.373 12.127 10 11.667 10H8.333C7.873 10 7.5 10.373 7.5 10.833V17.5" {...line} />
-    <path d="M2.5 8.334C2.5 7.843 2.716 7.378 3.091 7.06L8.924 2.06C9.546 1.535 10.454 1.535 11.076 2.06L16.909 7.06C17.284 7.378 17.5 7.843 17.5 8.334V15.834C17.5 16.754 16.754 17.5 15.833 17.5H4.167C3.246 17.5 2.5 16.754 2.5 15.834V8.334Z" {...line} />
-  </svg>
-);
-
-export const BookIcon = () => (
-  <svg {...icon}>
-    <path d="M10 4.167V17.5" {...line} />
-    <path d="M16.668 15.833C17.588 15.833 18.333 15.087 18.333 14.167V4.167C18.333 3.246 17.588 2.5 16.668 2.5L13.333 2.502C11.994 2.502 10.802 3.137 10 4.167C9.198 3.137 8.006 2.5 6.667 2.5H3.333C2.413 2.5 1.667 3.246 1.667 4.167V14.167C1.667 15.087 2.413 15.833 3.333 15.833H6.667C8.006 15.833 9.198 16.47 10 17.5C10.802 16.47 11.994 15.833 13.333 15.833H16.668Z" {...line} />
-  </svg>
-);
-
-export const LanguagesIcon = () => (
-  <svg {...icon}>
-    <path d="M4.167 6.667L9.167 11.667M3.333 11.667L8.333 6.667L10 4.167M1.667 4.167H11.667M5.833 1.667H6.667M18.333 18.333L14.167 10L10 18.333M11.667 15H16.667" {...line} />
-  </svg>
-);
-
 // Librería «Icono / *» (Figma Componentes): 20 px, geometría Lucide, trazo 1,67.
 export const ArrowLeftIcon = () => (
   <svg {...icon}>
@@ -97,5 +77,10 @@ export const ArrowUpRightIcon = () => (
 export const CloseIcon = () => (
   <svg {...icon}>
     <path d="M15 5L5 15M5 5L15 15" {...line} />
+  </svg>
+);
+export const RotateIcon = () => (
+  <svg {...icon}>
+    <path d="M2.5 10A7.5 7.5 0 0 1 10 2.5A8.125 8.125 0 0 1 15.617 4.783L17.5 6.667M17.5 2.5V6.667H13.333M17.5 10A7.5 7.5 0 0 1 10 17.5A8.125 8.125 0 0 1 4.383 15.217L2.5 13.333M6.667 13.333H2.5V17.5" {...line} />
   </svg>
 );

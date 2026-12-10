@@ -132,26 +132,31 @@ export const en: Copy = {
       discoveries: [
         {
           tab: "Consistency",
-          title: "It’s easier to skip a workout when nobody’s waiting for you.",
-          interpretation:
-            "I thought training with others helped us stay motivated. I found that, for some, what mattered wasn’t so much motivation as the commitment made to another person.",
+          title: "From motivation to commitment.",
+          thought: "Training with other people helped us stay motivated.",
+          found: "We already have reasons to train. For some, what makes the difference is knowing someone is waiting for them.",
           question: "How might we turn good intentions into shared commitments that support consistency?",
         },
         {
           tab: "Confidence",
-          title: "Knowing which exercise to do doesn’t mean knowing how to do it well.",
-          interpretation:
-            "I thought help from others could boost our confidence. I found that one specific difficulty was not knowing how to assess or correct our own technique, even with experience.",
+          title: "Knowing isn’t knowing how.",
+          thought: "Help from others would teach us how to use the gym machines.",
+          found: "Even with experience, some people can’t tell whether they’re doing an exercise right, or how to correct themselves.",
           question: "How might we use other people’s knowledge and feedback to train correctly and with confidence?",
         },
         {
           tab: "Autonomy",
-          title: "Training alone doesn’t mean wanting to do everything alone.",
-          interpretation:
-            "I thought people who trained alone mainly relied on their own strategies. I found they had also benefited from other people’s help, without giving up their independence.",
+          title: "Training alone doesn’t mean doing it all alone.",
+          thought: "People who trained alone kept up their routines thanks to their own habits and strategies.",
+          found: "They valued training their own way, but had also benefited from other people’s knowledge and advice.",
           question: "How might we get support without giving up deciding when, how and at what pace we train?",
         },
       ],
+      thoughtLabel: "I thought…",
+      foundLabel: "I found that…",
+      questionLabel: "A new question",
+      flipToQuestion: "So what now?",
+      flipBack: "Back to the finding",
       closingTitle: "I have questions. I’m short on brains.",
       closing: [
         "This time I want to explore the alternatives before falling in love with a solution.",

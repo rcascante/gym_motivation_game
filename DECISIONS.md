@@ -79,3 +79,20 @@ Source of truth: Figma «Good Intentions — mobile» (pages Pages + Componentes
 - Nav «Investigación» always goes to /investigacion (round is kept). The pause sheet is removed. PENDING: «¿Seguro que quieres salir?» modal during a round (design to come).
 - Chapter 03 ends like Figma: centred closing block without box and no chapter footer.
 - Viewer: the artefact's anonymised preview is the background of the access area, behind a paper veil.
+
+### 10 Dec 2026 — iconography system (approved: "me convence")
+- 19 original hand-drawn icons, one language, two families: functional icons (nav 20 px, 2 px stroke) and expressive mini-illustrations (cards 130, chapters 78, discoveries 48).
+- Defaults applied because there was no answer on the three open questions: subtle irregularity; 2 px nav stroke (was 1.67); discovery icon placed above the title at 48 px (the only composition addition).
+- Figma: Componentes › section "Iconografía". Colours bound to icono/principal, icono/acento, icono/sobre-accion and fondo/superficie. New swap properties: "Icono capítulo" (Tarjeta de capítulo) and "Icono" (Carta de descubrimiento). Carta › Motivo now offers the 10 card illustrations.
+- Code: `components/Icons.tsx` uses the same drawings. The Reto and Guardada cards show their own card illustration in place of the door.
+- Side effect: the mobile discovery carousel grew 64 px, and the mobile chapter 03 screen grew too, by 64 px (1323 → 1387).
+
+### Deferred (Rita, 10 Dec): wait for the new illustrations
+OG image, favicon (still the old Brainstorm & Chill assets), per-page titles, 404 page, game loading state, send button width, privacy link position, home desktop alignment.
+
+### 10 Dec 2026: insight cards and mobile carousels (approved by Rita)
+- **Discovery cards** are now two-sided insight cards: illustration, title, «Pensaba que…» and «Descubrí que…» on the front, the original HMW on the back. Copy is Rita's, with no numbering. The EN copy was approved in the same review.
+- **Flip:** CSS 3D rotateY, 420 ms. Both faces share one grid cell, so a card is as tall as its tallest face and there is no layout jump. Focus moves to the action on the other face. Under reduced motion the swap is instant.
+- **New illustrations:** constancia (two calendars), confianza (posture correction) and autonomía (advice bubbles), at 80 px.
+- **Mobile carousels** (Descubrimientos and La investigación): no tabs. Three 8 px dots, clickable (24 px hit area) and synced to scroll.
+- **Figma:** component «Detrás del juego / Carta de insight» (Cara × Formato). The proposal screens live in Pantallas › «Propuesta · Tarjetas de insight». Separators stay at 1 px. The multiples-of-2 rule applies to type, spacing and element sizes, not to illustration strokes.

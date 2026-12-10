@@ -6,7 +6,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useApp } from "./AppProvider";
-import { BookIcon, HomeIcon, LanguagesIcon } from "./Illustrations";
+import { BookIcon, HomeIcon, LanguagesIcon } from "./Icons";
 
 export function Shell({ children }: { children: React.ReactNode }) {
   const { t, toggleLocale, locale } = useApp();

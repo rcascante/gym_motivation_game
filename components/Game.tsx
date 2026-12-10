@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useApp } from "./AppProvider";
-import { Door, Kettlebell } from "./Illustrations";
+import { Kettlebell } from "./Illustrations";
+import { CardIllustration } from "./Icons";
 import { Button, Dialog, Progress } from "./ui";
 import { PrivacyNotice } from "./PrivacyNotice";
 import { getGoodIntentionsCard, toPlayerCard } from "@/lib/good-intentions-deck";
@@ -122,7 +123,7 @@ export function Game({ ownerName, privacyContact }: { ownerName: string; privacy
       <article className="carta carta--reto" aria-labelledby="carta-titulo">
         <CardNumbers n={number} label={t.game.cardNumber(number)} />
         <div className="carta__motivo">
-          <Door />
+          <CardIllustration id={id} />
           <p className="t-mano-l texto-acento">{t.game.imagine}</p>
         </div>
         <div className="carta__enunciado">
@@ -214,7 +215,7 @@ export function Game({ ownerName, privacyContact }: { ownerName: string; privacy
       <article className="carta carta--centrada" aria-labelledby="guardada-titulo">
         <div className="carta__grupo">
           <p className="t-mano-l texto-acento">{card.acceptHeading}</p>
-          <Door size={98} />
+          <CardIllustration id={id} size={98} />
         </div>
         <div className="carta__grupo">
           <h1 id="guardada-titulo" className="t-carta-titulo" ref={heading} tabIndex={-1}>

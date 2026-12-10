@@ -2,9 +2,14 @@
 // variables and research frames); EN mirrors it.
 
 export type Discovery = {
+  /** Short name of the theme; used for the carousel position marks. */
   tab: string;
   title: string;
-  interpretation: string;
+  /** «Pensaba que…» — initial hypothesis, summarised. */
+  thought: string;
+  /** «Descubrí que…» — finding, summarised. */
+  found: string;
+  /** Original HMW from the research. */
   question: string;
 };
 
@@ -81,6 +86,11 @@ export type Copy = {
       title: string;
       lede: string;
       discoveries: Discovery[];
+      thoughtLabel: string;
+      foundLabel: string;
+      questionLabel: string;
+      flipToQuestion: string;
+      flipBack: string;
       closingTitle: string;
       closing: string[];
       invitation: string;

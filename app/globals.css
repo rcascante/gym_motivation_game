@@ -840,39 +840,6 @@ main {
   gap: var(--espacio-16);
   margin: 0 calc(-1 * var(--layout-margen-movil));
 }
-.pestanas {
-  display: flex;
-  margin: 0 var(--layout-margen-movil);
-  box-shadow: inset 0 calc(-1 * var(--grosor-borde)) 0 var(--color-borde-suave);
-}
-.pestana {
-  flex: 1 1 0;
-  min-height: var(--tamano-objetivo-tactil);
-  padding: 0 var(--espacio-8);
-  border: 0;
-  background: transparent;
-  color: var(--color-texto-principal);
-  cursor: pointer;
-}
-.pestana:hover {
-  background: var(--color-fondo-interaccion);
-}
-.pestana--seleccionada {
-  color: var(--color-texto-acento);
-}
-.pestanas {
-  position: relative;
-}
-.pestanas__indicador {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: calc(100% / var(--n));
-  height: var(--grosor-borde);
-  background: var(--color-marca-activa);
-  transform: translateX(calc(100% * var(--i)));
-  transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
 .carrusel__pista {
   display: flex;
   gap: var(--espacio-16);
@@ -892,16 +859,89 @@ main {
 .carrusel__posicion {
   display: flex;
   justify-content: center;
+  gap: 0;
+}
+/* 24 px hit area around an 8 px mark. */
+.carrusel__marca {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.carrusel__marca span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-marca-posicion);
+  transition: background-color 200ms ease-out, transform 200ms ease-out;
+}
+.carrusel__marca:hover span {
+  transform: scale(1.25);
+}
+.carrusel__marca--activa span {
+  background: var(--color-marca-activa);
+}
+.carrusel__marca:focus-visible {
+  outline: var(--grosor-borde) solid var(--color-borde-foco);
+  outline-offset: -2px;
+  border-radius: 50%;
+}
+
+/* ——— Detrás del juego / Carta de insight (giro en Y) ——— */
+
+.insight {
+  height: 100%;
+  perspective: 1200px;
+}
+.insight__giro {
+  display: grid;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 420ms cubic-bezier(0.45, 0, 0.2, 1);
+}
+.insight--dorso .insight__giro {
+  transform: rotateY(180deg);
+}
+.insight__cara {
+  grid-area: 1 / 1;
+  gap: var(--espacio-12);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.insight__cara--dorso {
+  transform: rotateY(180deg);
+}
+.insight__cara .icono-descubrimiento {
+  align-self: center;
+}
+.insight__bloque {
+  display: flex;
+  flex-direction: column;
   gap: var(--espacio-4);
 }
-.carrusel__posicion span {
-  width: 14px;
-  height: 4px;
-  border-radius: var(--radio-xs);
-  background: var(--color-marca-posicion);
+.insight__pregunta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-8);
 }
-.carrusel__posicion span.activa {
-  background: var(--color-marca-activa);
+.insight__accion {
+  margin-top: auto;
+  align-self: flex-start;
+  padding-left: 0;
+}
+.carrusel__panel .insight {
+  height: 100%;
+}
+.rejilla-insights {
+  gap: var(--espacio-20);
+}
+@media (min-width: 900px) {
+  .insight .insight__etiqueta { font: 700 16px/20px var(--font-texto); } /* Escritorio/Etiqueta S */
+  .insight .insight__texto { font: 400 16px/24px var(--font-texto); } /* Escritorio/Texto S */
 }
 
 /* ——— Diálogos: pausa, visor, privacidad ——— */
@@ -1077,8 +1117,11 @@ main {
   .juego .carta,
   .dialogo[open],
   .dialogo[open]::backdrop { animation: none; }
-  .pestanas__indicador,
   .progreso__marca,
   .boton { transition: none; }
   .boton:active:not(:disabled) { transform: none; }
+}
+
+.icono-descubrimiento {
+  flex: none;
 }
